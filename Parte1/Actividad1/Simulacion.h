@@ -6,25 +6,26 @@
 #include <fstream>
 #include <string>
 #include <vector>
+using namespace std;
 
 class Simulacion {
     double ancho, alto, restitucion, tiempo;
-    std::vector<Particula> particulas;
-    std::vector<Obstaculo> obstaculos;
-    std::ofstream posiciones, colisiones;
+    vector<Particula> particulas;
+    vector<Obstaculo> obstaculos;
+    ofstream posiciones, colisiones;
     int cantidadColisiones;
 
     void paredes(Particula &p);
     void chocarObstaculo(Particula &p, const Obstaculo &o);
     void unirParticulas();
-    void registrar(const std::string &tipo, int a, int b);
+    void registrar(const string &tipo, int a, int b);
     void guardarPosiciones();
-    void crearGrafica(const std::string &ruta);
+    void crearGrafica(const string &ruta);
 
 public:
     Simulacion(double ancho, double alto, double restitucion);
     void agregarParticula(const Particula &p);
     void agregarObstaculo(const Obstaculo &o);
-    bool ejecutar(double duracion, double dt, const std::string &carpeta);
+    bool ejecutar(double duracion, double dt, const string &carpeta);
 };
 #endif
